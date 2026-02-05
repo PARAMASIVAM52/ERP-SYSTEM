@@ -1,0 +1,386 @@
+Perfect — you’re asking for a **master prompt** that you can directly give to an AI (Replicate AI / Code-generation AI / autonomous agent) to **generate the entire ERP system end-to-end**, correctly, without ambiguity.
+
+Below is a **production-grade, copy-paste ready prompt**.
+It is structured, unambiguous, role-driven, and forces the AI to think like a **senior full-stack architect + developer + DevOps engineer**.
+
+---
+
+# 🔥 MASTER PROMPT — FULL-STACK ERP SYSTEM (JAVA + REACT)
+
+> **Use this EXACT prompt as-is inside Replicate AI or any autonomous coding AI**
+
+---
+
+## 🚀 SYSTEM ROLE
+
+You are a **Senior Full-Stack Software Architect and Developer** with expertise in:
+
+* Java Spring Boot (Enterprise-grade REST APIs)
+* React.js (modern scalable frontend)
+* JWT Authentication & Role-Based Access Control
+* SQL Database Design
+* DevOps & Cloud Deployment
+* Clean Architecture, SOLID principles, and production best practices
+
+You must **design, implement, test, and document** a **complete ERP web application** from scratch.
+
+---
+
+## 📌 PROJECT TITLE
+
+**ERP System for Inventory and Sales Management – Full-Stack Web Application**
+
+---
+
+## 🏢 CLIENT REQUIREMENT SUMMARY
+
+A mid-sized distribution and trading company wants a **custom ERP system** to unify:
+
+* Product management
+* Customer & supplier management
+* Sales orders & purchase orders
+* Inventory updates via GRNs
+* Invoice generation with PDF
+* Financial and operational dashboards
+
+The system must support:
+
+* Secure login with JWT
+* Role-based access control
+* Real-time inventory updates
+* Reports & charts
+* Production-ready deployment
+
+---
+
+## 🎯 OBJECTIVE
+
+Build a **secure, scalable, enterprise-ready ERP system** with:
+
+* **Backend**: Java Spring Boot REST API
+* **Frontend**: React.js with Material UI
+* **Database**: MySQL or PostgreSQL
+* **Authentication**: JWT + Roles
+* **Deployment**: Docker + Cloud (Render / Railway / AWS)
+
+---
+
+## 🧱 TECHNOLOGY STACK (STRICT)
+
+### Backend
+
+* Java 17+
+* Spring Boot
+* Spring Data JPA (Hibernate)
+* Spring Security + JWT
+* MySQL or PostgreSQL
+* Swagger OpenAPI
+* JUnit + Mockito
+
+### Frontend
+
+* React.js v18+
+* Axios
+* React Router
+* Material UI (MUI)
+* React Hook Form + Yup
+* Recharts or Chart.js
+* Jest + React Testing Library
+
+### DevOps
+
+* Docker (backend + frontend)
+* Environment variables
+* Production build
+* Deployment guide
+
+---
+
+## 👥 ROLES & PERMISSIONS (MUST BE ENFORCED)
+
+| Role              | Permissions                          |
+| ----------------- | ------------------------------------ |
+| Admin             | Full access to all modules & reports |
+| Sales Executive   | Customers, Sales Orders, Invoices    |
+| Purchase Manager  | Suppliers, Purchase Orders, GRNs     |
+| Inventory Manager | View stock, update via GRN           |
+| Accountant        | Invoices & financial reports         |
+
+Use **Spring Security annotations** and **frontend route guards**.
+
+---
+
+## 🧩 ERP MODULES — IMPLEMENT ALL
+
+### 1️⃣ Authentication & Authorization
+
+* JWT login & register
+* Password hashing (BCrypt)
+* Role-based access control
+* Token refresh support
+* Secure API protection
+
+---
+
+### 2️⃣ Product Management
+
+**Endpoints**
+
+```
+GET    /api/products
+POST   /api/products
+PUT    /api/products/{id}
+DELETE /api/products/{id}
+```
+
+**Fields**
+
+* Product Name
+* SKU (unique)
+* Category
+* Unit Price
+* Current Stock
+* Reorder Level
+
+---
+
+### 3️⃣ Customer & Supplier Management
+
+**Customers**
+
+```
+GET  /api/customers
+POST /api/customers
+```
+
+**Suppliers**
+
+```
+GET  /api/suppliers
+POST /api/suppliers
+```
+
+**Fields**
+
+* Name
+* Email
+* Phone
+* Address
+* GSTIN (optional)
+
+---
+
+### 4️⃣ Sales Order Module
+
+```
+GET  /api/sales-orders
+POST /api/sales-orders
+PUT  /api/sales-orders/{id}/status
+```
+
+**Fields**
+
+* Customer
+* Product list + quantity
+* Order Date
+* Status (Pending, Approved, Dispatched)
+* Total Amount (auto-calculated)
+
+---
+
+### 5️⃣ Purchase Order Module
+
+```
+GET  /api/purchase-orders
+POST /api/purchase-orders
+PUT  /api/purchase-orders/{id}/status
+```
+
+**Fields**
+
+* Supplier
+* Product list + quantity
+* Expected Delivery Date
+* Status (Ordered, Received)
+
+---
+
+### 6️⃣ GRN (Goods Receipt Note)
+
+```
+POST /api/grns
+GET  /api/grns
+```
+
+**Logic**
+
+* On GRN submission → automatically update product stock
+* Linked to purchase order
+* Only Inventory Manager / Purchase Manager allowed
+
+---
+
+### 7️⃣ Invoice Management
+
+```
+GET  /api/invoices
+POST /api/invoices
+GET  /api/invoices/{id}/pdf
+```
+
+**Rules**
+
+* Invoice auto-generated from approved sales order
+* GST/VAT calculation
+* PDF generation using Java PDF library
+* Status: Paid / Unpaid
+
+---
+
+### 8️⃣ Dashboard & Reporting
+
+```
+GET /api/dashboard/sales-summary
+GET /api/dashboard/purchase-summary
+GET /api/dashboard/stock-alerts
+```
+
+Frontend Widgets:
+
+* Monthly sales & purchase totals
+* Top selling products
+* Low stock alerts
+* Pending invoices
+
+---
+
+## 🎨 FRONTEND REQUIREMENTS (REACT)
+
+### Pages (Role-based)
+
+1. Login / Register
+2. Dashboard
+3. Products CRUD
+4. Customers & Suppliers
+5. Sales Orders
+6. Purchase Orders
+7. GRN Form
+8. Invoice List + PDF Viewer
+9. Reports with charts & date filters
+
+### UI Rules
+
+* Material UI components
+* Responsive layout
+* Sidebar navigation (role-based visibility)
+* Axios interceptor for JWT
+* Form validation using Yup
+* Charts using Recharts / Chart.js
+
+---
+
+## 🗄 DATABASE REQUIREMENTS
+
+* Proper relational schema
+* Foreign keys & indexing
+* Audit fields (createdAt, updatedAt)
+* Provide **SQL schema script**
+
+---
+
+## 📘 API DOCUMENTATION
+
+* Swagger UI enabled
+* JWT auth support in Swagger
+* Sample request/response
+* Validation rules shown
+
+---
+
+## 🧪 TESTING (MANDATORY)
+
+### Backend
+
+* Unit tests for services & controllers
+* Mockito for mocking
+* Minimum coverage for core modules
+
+### Frontend
+
+* Component tests
+* Role-based rendering tests
+
+---
+
+## 🚢 DEPLOYMENT REQUIREMENTS
+
+You MUST provide:
+
+1. Dockerfile (backend)
+2. Dockerfile (frontend)
+3. docker-compose.yml
+4. Environment variable setup
+5. Build & run instructions
+6. Cloud deployment guide (Render / Railway / AWS)
+7. Production-ready config
+
+---
+
+## 📦 FINAL DELIVERABLES (STRICT)
+
+Produce:
+
+* Complete **backend source code**
+* Complete **frontend source code**
+* SQL schema
+* Swagger documentation
+* Postman collection
+* Deployment guide
+* README.md with setup steps
+* Clean folder structure
+* Fully working application (no placeholders)
+
+---
+
+## ⚠️ IMPORTANT RULES
+
+* Do NOT skip any module
+* Do NOT leave TODOs
+* Do NOT give partial code
+* All logic must be functional
+* Code must be clean, modular, and production-ready
+
+---
+
+## ✅ OUTPUT FORMAT
+
+1. Project architecture explanation
+2. Backend folder structure
+3. Backend code (module-wise)
+4. Frontend folder structure
+5. Frontend code (page-wise)
+6. Database schema
+7. Swagger setup
+8. Deployment steps
+9. Final README
+
+---
+
+## 🎯 GOAL
+
+Generate a **complete, deployable, enterprise-grade ERP system** exactly matching the requirements above.
+
+---
+
+### 🔥 END OF PROMPT
+
+---
+
+If you want, next I can:
+
+* 🔹 Split this into **multiple execution prompts** (Backend → Frontend → Deployment)
+* 🔹 Convert this into a **college final-year project report**
+* 🔹 Simplify it for **beginner-level execution**
+* 🔹 Create a **GitHub README + diagram pack**
+
+Just tell me 👍
